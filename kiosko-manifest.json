@@ -1,0 +1,1194 @@
+{
+  "manifest": 1,
+  "id": "clocks",
+  "package": "kiosko-plugin-clocks",
+  "name": {
+    "en": "Clocks with grace",
+    "es": "Relojes con gracia",
+    "de": "Uhren mit Charme",
+    "zh-Hans": "优雅时钟",
+    "zh-Hant": "優雅時鐘"
+  },
+  "version": "0.1.0",
+  "description": {
+    "en": "Clocks for small or square panels and for the moments with nothing else to look at: the time in words in every language («Son las tres y cuarto», 三點十五分), a binary clock, warm Nixie tubes, an hourglass that empties with your working day and the Game of Life drawing the time. Nothing external: only drawing.",
+    "es": "Relojes para paneles pequeños o cuadrados y para los ratos sin nada que mirar: la hora en palabras en cada idioma («Son las tres y cuarto», 三點十五分), un reloj binario, tubos Nixie cálidos, un reloj de arena que se vacía con tu jornada y el Juego de la Vida dibujando la hora. Nada externo: solo dibujo.",
+    "de": "Uhren für kleine oder quadratische Panels und für die Momente, in denen es sonst nichts zu sehen gibt: die Uhrzeit in Worten in jeder Sprache („Es ist Viertel nach drei“, 三點十五分), eine Binäruhr, warme Nixie-Röhren, eine Sanduhr, die sich mit deinem Arbeitstag leert, und das Spiel des Lebens, das die Uhrzeit zeichnet. Nichts von außen: nur Zeichnen.",
+    "zh-Hans": "为小屏或方屏、也为无事可看的时刻准备的时钟：各种语言的文字时钟（三点十五分、«Son las tres y cuarto»）、二进制时钟、温暖的辉光管、随工作日流逝的沙漏，以及用生命游戏画出的时间。不依赖任何外部服务：只有绘图。",
+    "zh-Hant": "為小螢幕或方形螢幕、也為無事可看的時刻準備的時鐘：各種語言的文字時鐘（三點十五分、«Son las tres y cuarto»）、二進位時鐘、溫暖的輝光管、隨工作日流逝的沙漏，以及用生命遊戲畫出的時間。不依賴任何外部服務：只有繪圖。"
+  },
+  "author": "Loksly",
+  "license": "MIT",
+  "homepage": "https://github.com/kiosko-lcd/kiosko-plugin-clocks#readme",
+  "repository": "https://github.com/kiosko-lcd/kiosko-plugin-clocks",
+  "icon": "clock",
+  "sdk": "^0.2.0",
+  "platforms": [
+    "linux",
+    "darwin",
+    "win32"
+  ],
+  "languages": [
+    "en",
+    "es",
+    "de",
+    "zh-Hant",
+    "zh-Hans"
+  ],
+  "categories": [
+    "time",
+    "productivity"
+  ],
+  "tags": [
+    "clock",
+    "time",
+    "words",
+    "word clock",
+    "binary",
+    "bcd",
+    "nixie",
+    "retro",
+    "work",
+    "hourglass",
+    "workday",
+    "game of life",
+    "conway",
+    "generative"
+  ],
+  "permissions": {},
+  "riskyOptions": [],
+  "requires": [],
+  "optional": [],
+  "widgets": [
+    {
+      "type": "clocks/words",
+      "name": {
+        "en": "Word clock",
+        "es": "Reloj de palabras",
+        "de": "Wortuhr",
+        "zh-Hans": "文字时钟",
+        "zh-Hant": "文字時鐘"
+      },
+      "description": {
+        "en": "The time in words, the way it is said: \"It's quarter past three\", «Son las tres y cuarto», „Es ist Viertel nach drei“, 三点十五分. On a squarish tile, a board of letters where the words light up among the dim ones; on a strip, the sentence itself. Rounded to five minutes, with dots for the minutes in between.",
+        "es": "La hora en palabras, como se dice: «Son las tres y cuarto», \"It's quarter past three\", „Es ist Viertel nach drei“, 三点十五分. En una tesela cuadrada, un tablero de letras donde se encienden las palabras entre las apagadas; en una tira, la frase. Redondeada a cinco minutos, con puntos para los minutos sueltos.",
+        "de": "Die Uhrzeit in Worten, wie man sie sagt: „Es ist Viertel nach drei“, \"It's quarter past three\", «Son las tres y cuarto», 三点十五分. Auf einer quadratischen Kachel ein Buchstabenfeld, in dem die Wörter zwischen den dunklen aufleuchten; auf einem Streifen der Satz selbst. Auf fünf Minuten gerundet, mit Punkten für die Minuten dazwischen.",
+        "zh-Hans": "用文字说出时间：三点十五分、\"It's quarter past three\"、«Son las tres y cuarto»、„Es ist Viertel nach drei“。在方形格子里是一块字格，表示时间的字在暗字中亮起；在长条上直接显示句子。按五分钟取整，零散的分钟用圆点表示。",
+        "zh-Hant": "用文字說出時間：三點十五分、\"It's quarter past three\"、«Son las tres y cuarto»、„Es ist Viertel nach drei“。在方形格子裡是一塊字格，表示時間的字在暗字中亮起；在長條上直接顯示句子。按五分鐘取整，零散的分鐘用圓點表示。"
+      },
+      "icon": "type",
+      "category": "time",
+      "tags": [
+        "clock",
+        "time",
+        "words",
+        "word clock"
+      ],
+      "size": {
+        "min": {
+          "w": 120,
+          "h": 30
+        },
+        "preferred": {
+          "w": 320,
+          "h": 320
+        }
+      },
+      "chrome": "card",
+      "sources": [],
+      "options": {
+        "default": {
+          "mode": "auto",
+          "language": "auto",
+          "showDots": true,
+          "showDayPart": true,
+          "dialect": "standard",
+          "timeFormat": "inherit",
+          "color": "accent",
+          "timeZone": ""
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "mode": {
+            "title": "Look",
+            "description": "The board needs a squarish tile with room for its letters; elsewhere the sentence is used.",
+            "default": "auto",
+            "x-ui": {
+              "label": {
+                "en": "Look",
+                "es": "Aspecto",
+                "de": "Aussehen",
+                "zh-Hans": "样式",
+                "zh-Hant": "樣式"
+              },
+              "help": {
+                "en": "The board needs a squarish tile with room for its letters; elsewhere the sentence is used.",
+                "es": "El tablero necesita una tesela más o menos cuadrada con sitio para sus letras; si no, se usa la frase.",
+                "de": "Das Feld braucht eine annähernd quadratische Kachel mit Platz für die Buchstaben; sonst wird der Satz gezeigt.",
+                "zh-Hans": "字格需要接近正方形、放得下字的格子；否则显示句子。",
+                "zh-Hant": "字格需要接近正方形、放得下字的格子；否則顯示句子。"
+              },
+              "labels": {
+                "auto": {
+                  "en": "By the tile’s shape",
+                  "es": "Según la forma de la tesela",
+                  "de": "Je nach Kachelform",
+                  "zh-Hans": "按格子形状",
+                  "zh-Hant": "依格子形狀"
+                },
+                "grid": {
+                  "en": "Board of letters",
+                  "es": "Tablero de letras",
+                  "de": "Buchstabenfeld",
+                  "zh-Hans": "字格",
+                  "zh-Hant": "字格"
+                },
+                "sentence": {
+                  "en": "Sentence",
+                  "es": "Frase",
+                  "de": "Satz",
+                  "zh-Hans": "句子",
+                  "zh-Hant": "句子"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "auto",
+              "grid",
+              "sentence"
+            ]
+          },
+          "language": {
+            "title": "Language",
+            "default": "auto",
+            "x-ui": {
+              "label": {
+                "en": "Language",
+                "es": "Idioma",
+                "de": "Sprache",
+                "zh-Hans": "语言",
+                "zh-Hant": "語言"
+              },
+              "labels": {
+                "auto": {
+                  "en": "The panel’s",
+                  "es": "La del panel",
+                  "de": "Die des Panels",
+                  "zh-Hans": "跟随面板",
+                  "zh-Hant": "依照面板"
+                },
+                "en": {
+                  "en": "English",
+                  "es": "Inglés",
+                  "de": "Englisch",
+                  "zh-Hans": "英语",
+                  "zh-Hant": "英語"
+                },
+                "es": {
+                  "en": "Spanish",
+                  "es": "Español",
+                  "de": "Spanisch",
+                  "zh-Hans": "西班牙语",
+                  "zh-Hant": "西班牙語"
+                },
+                "de": {
+                  "en": "German",
+                  "es": "Alemán",
+                  "de": "Deutsch",
+                  "zh-Hans": "德语",
+                  "zh-Hant": "德語"
+                },
+                "zh-Hans": {
+                  "en": "Simplified Chinese",
+                  "es": "Chino simplificado",
+                  "de": "Vereinfachtes Chinesisch",
+                  "zh-Hans": "简体中文",
+                  "zh-Hant": "簡體中文"
+                },
+                "zh-Hant": {
+                  "en": "Traditional Chinese",
+                  "es": "Chino tradicional",
+                  "de": "Traditionelles Chinesisch",
+                  "zh-Hans": "繁体中文",
+                  "zh-Hant": "繁體中文"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "auto",
+              "en",
+              "es",
+              "de",
+              "zh-Hans",
+              "zh-Hant"
+            ]
+          },
+          "showDots": {
+            "title": "Dots for the minutes in between",
+            "default": true,
+            "x-ui": {
+              "label": {
+                "en": "Dots for the minutes in between",
+                "es": "Puntos para los minutos sueltos",
+                "de": "Punkte für die Minuten dazwischen",
+                "zh-Hans": "用圆点表示零散分钟",
+                "zh-Hant": "用圓點表示零散分鐘"
+              }
+            },
+            "type": "boolean"
+          },
+          "showDayPart": {
+            "title": "Say the part of the day",
+            "description": "\"in the afternoon\" under the sentence, when there is room.",
+            "default": true,
+            "x-ui": {
+              "label": {
+                "en": "Say the part of the day",
+                "es": "Decir la parte del día",
+                "de": "Tageszeit nennen",
+                "zh-Hans": "显示时段",
+                "zh-Hant": "顯示時段"
+              },
+              "help": {
+                "en": "\"in the afternoon\" under the sentence, when there is room.",
+                "es": "«de la tarde» bajo la frase, si cabe.",
+                "de": "„nachmittags“ unter dem Satz, wenn Platz ist.",
+                "zh-Hans": "在句子中显示“上午”“下午”（12 小时制时）。",
+                "zh-Hant": "在句子中顯示「上午」「下午」（12 小時制時）。"
+              }
+            },
+            "type": "boolean"
+          },
+          "dialect": {
+            "title": "German quarters",
+            "default": "standard",
+            "x-ui": {
+              "label": {
+                "en": "German quarters",
+                "es": "Cuartos en alemán",
+                "de": "Viertelstunden auf Deutsch",
+                "zh-Hans": "德语的刻钟说法",
+                "zh-Hant": "德語的刻鐘說法"
+              },
+              "labels": {
+                "standard": {
+                  "en": "Viertel nach drei",
+                  "es": "Viertel nach drei",
+                  "de": "Viertel nach drei",
+                  "zh-Hans": "Viertel nach drei",
+                  "zh-Hant": "Viertel nach drei"
+                },
+                "east": {
+                  "en": "viertel vier (regional)",
+                  "es": "viertel vier (regional)",
+                  "de": "viertel vier (regional)",
+                  "zh-Hans": "viertel vier（地区说法）",
+                  "zh-Hant": "viertel vier（地區說法）"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "standard",
+              "east"
+            ]
+          },
+          "timeFormat": {
+            "title": "Time format",
+            "description": "Only changes Chinese (下午三点 or 十五点): English, Spanish and German say the hour on 12 hours, with the part of the day.",
+            "default": "inherit",
+            "x-ui": {
+              "label": {
+                "en": "Time format",
+                "es": "Formato de hora",
+                "de": "Zeitformat",
+                "zh-Hans": "时间格式",
+                "zh-Hant": "時間格式"
+              },
+              "help": {
+                "en": "Only changes Chinese (下午三点 or 十五点): English, Spanish and German say the hour on 12 hours, with the part of the day.",
+                "es": "Solo cambia el chino (下午三点 o 十五点): en inglés, español y alemán la hora se dice en 12 horas, con la parte del día.",
+                "de": "Ändert nur das Chinesische (下午三点 oder 十五点): Englisch, Spanisch und Deutsch sagen die Stunde auf 12 Stunden, mit der Tageszeit.",
+                "zh-Hans": "只影响中文（下午三点或十五点）：英语、西班牙语和德语按 12 小时说，并附带时段。",
+                "zh-Hant": "只影響中文（下午三點或十五點）：英語、西班牙語和德語按 12 小時說，並附帶時段。"
+              },
+              "labels": {
+                "inherit": {
+                  "en": "As in Settings",
+                  "es": "Como en Ajustes",
+                  "de": "Wie in den Einstellungen",
+                  "zh-Hans": "跟随设置",
+                  "zh-Hant": "依照設定"
+                },
+                "24h": {
+                  "en": "24 hours",
+                  "es": "24 horas",
+                  "de": "24 Stunden",
+                  "zh-Hans": "24 小时制",
+                  "zh-Hant": "24 小時制"
+                },
+                "12h": {
+                  "en": "12 hours",
+                  "es": "12 horas",
+                  "de": "12 Stunden",
+                  "zh-Hans": "12 小时制",
+                  "zh-Hant": "12 小時制"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "inherit",
+              "24h",
+              "12h"
+            ]
+          },
+          "color": {
+            "title": "Lit words",
+            "default": "accent",
+            "x-ui": {
+              "label": {
+                "en": "Lit words",
+                "es": "Palabras encendidas",
+                "de": "Leuchtende Wörter",
+                "zh-Hans": "点亮的字",
+                "zh-Hant": "點亮的字"
+              },
+              "labels": {
+                "accent": {
+                  "en": "Accent",
+                  "es": "Acento",
+                  "de": "Akzent",
+                  "zh-Hans": "强调色",
+                  "zh-Hant": "強調色"
+                },
+                "ink": {
+                  "en": "Text",
+                  "es": "Texto",
+                  "de": "Text",
+                  "zh-Hans": "文字",
+                  "zh-Hant": "文字"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "accent",
+              "ink"
+            ]
+          },
+          "timeZone": {
+            "title": "Time zone",
+            "description": "Empty: this computer's. A zone name (Europe/London, Asia/Tokyo) makes it the clock of another office; give the widget a title.",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "Time zone",
+                "es": "Zona horaria",
+                "de": "Zeitzone",
+                "zh-Hans": "时区",
+                "zh-Hant": "時區"
+              },
+              "help": {
+                "en": "Empty: this computer's. A zone name (Europe/London, Asia/Tokyo) makes it the clock of another office; give the widget a title.",
+                "es": "Vacía: la de este ordenador. Con el nombre de una zona (Europe/London, Asia/Tokyo) es el reloj de otra oficina; ponle un título al widget.",
+                "de": "Leer: die dieses Computers. Ein Zonenname (Europe/London, Asia/Tokyo) macht sie zur Uhr eines anderen Büros; gib dem Widget einen Titel.",
+                "zh-Hans": "留空：使用这台电脑的时区。填写时区名称（Europe/London、Asia/Tokyo）就成了另一个办公室的时钟；记得给小组件加个标题。",
+                "zh-Hant": "留空：使用這台電腦的時區。填入時區名稱（Europe/London、Asia/Tokyo）就成了另一間辦公室的時鐘；記得幫小工具加上標題。"
+              },
+              "placeholder": "America/New_York"
+            },
+            "type": "string"
+          }
+        }
+      },
+      "screenshot": "docs/words.png",
+      "animated": false,
+      "urgent": false
+    },
+    {
+      "type": "clocks/binary",
+      "name": {
+        "en": "Binary clock",
+        "es": "Reloj binario",
+        "de": "Binäruhr",
+        "zh-Hans": "二进制时钟",
+        "zh-Hant": "二進位時鐘"
+      },
+      "description": {
+        "en": "The time as lights: BCD, a column of bits for each digit like the classic binary clock, or true binary, a row each for the hours, the minutes and the seconds. With the digits beside them while you learn to read it.",
+        "es": "La hora en luces: BCD, una columna de bits por cifra como el reloj binario clásico, o binario de verdad, una fila para las horas, otra para los minutos y otra para los segundos. Con las cifras al lado mientras aprendes a leerlo.",
+        "de": "Die Uhrzeit als Lichter: BCD, eine Bitspalte je Ziffer wie bei der klassischen Binäruhr, oder echt binär, je eine Zeile für Stunden, Minuten und Sekunden. Mit den Ziffern daneben, solange du das Lesen lernst.",
+        "zh-Hans": "用灯光表示时间：BCD 每位数字一列，就像经典的二进制时钟；或真正的二进制，时、分、秒各一行。学会读之前，旁边会显示数字。",
+        "zh-Hant": "用燈光表示時間：BCD 每位數字一欄，就像經典的二進位時鐘；或真正的二進位，時、分、秒各一列。學會讀之前，旁邊會顯示數字。"
+      },
+      "icon": "binary",
+      "category": "time",
+      "tags": [
+        "clock",
+        "time",
+        "binary",
+        "bcd"
+      ],
+      "size": {
+        "min": {
+          "w": 100,
+          "h": 40
+        },
+        "preferred": {
+          "w": 320,
+          "h": 240
+        }
+      },
+      "chrome": "card",
+      "sources": [],
+      "options": {
+        "default": {
+          "style": "bcd",
+          "showSeconds": false,
+          "showDigits": true,
+          "shape": "round",
+          "timeFormat": "inherit",
+          "timeZone": ""
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "style": {
+            "title": "Encoding",
+            "default": "bcd",
+            "x-ui": {
+              "label": {
+                "en": "Encoding",
+                "es": "Codificación",
+                "de": "Kodierung",
+                "zh-Hans": "编码",
+                "zh-Hant": "編碼"
+              },
+              "labels": {
+                "bcd": {
+                  "en": "BCD: a column per digit",
+                  "es": "BCD: una columna por cifra",
+                  "de": "BCD: eine Spalte je Ziffer",
+                  "zh-Hans": "BCD：每位数字一列",
+                  "zh-Hant": "BCD：每位數字一欄"
+                },
+                "binary": {
+                  "en": "Binary: a row per unit",
+                  "es": "Binario: una fila por unidad",
+                  "de": "Binär: eine Zeile je Einheit",
+                  "zh-Hans": "二进制：每个单位一行",
+                  "zh-Hant": "二進位：每個單位一列"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "bcd",
+              "binary"
+            ]
+          },
+          "showSeconds": {
+            "title": "Seconds",
+            "description": "Repaints every second.",
+            "default": false,
+            "x-ui": {
+              "label": {
+                "en": "Seconds",
+                "es": "Segundos",
+                "de": "Sekunden",
+                "zh-Hans": "秒",
+                "zh-Hant": "秒"
+              },
+              "help": {
+                "en": "Repaints every second.",
+                "es": "Repinta cada segundo.",
+                "de": "Zeichnet jede Sekunde neu.",
+                "zh-Hans": "每秒重绘一次。",
+                "zh-Hant": "每秒重繪一次。"
+              }
+            },
+            "type": "boolean"
+          },
+          "showDigits": {
+            "title": "Show the digits too",
+            "description": "For when the bits are still new to you.",
+            "default": true,
+            "x-ui": {
+              "label": {
+                "en": "Show the digits too",
+                "es": "Mostrar también las cifras",
+                "de": "Auch die Ziffern zeigen",
+                "zh-Hans": "同时显示数字",
+                "zh-Hant": "同時顯示數字"
+              },
+              "help": {
+                "en": "For when the bits are still new to you.",
+                "es": "Para cuando los bits aún no te salen solos.",
+                "de": "Solange die Bits noch nicht von allein gehen.",
+                "zh-Hans": "在还不熟悉二进制时帮你对照。",
+                "zh-Hant": "在還不熟悉二進位時幫你對照。"
+              }
+            },
+            "type": "boolean"
+          },
+          "shape": {
+            "title": "Lights",
+            "default": "round",
+            "x-ui": {
+              "label": {
+                "en": "Lights",
+                "es": "Luces",
+                "de": "Lichter",
+                "zh-Hans": "灯的形状",
+                "zh-Hant": "燈的形狀"
+              },
+              "labels": {
+                "round": {
+                  "en": "Round",
+                  "es": "Redondas",
+                  "de": "Rund",
+                  "zh-Hans": "圆形",
+                  "zh-Hant": "圓形"
+                },
+                "square": {
+                  "en": "Square",
+                  "es": "Cuadradas",
+                  "de": "Eckig",
+                  "zh-Hans": "方形",
+                  "zh-Hant": "方形"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "round",
+              "square"
+            ]
+          },
+          "timeFormat": {
+            "title": "Time format",
+            "default": "inherit",
+            "x-ui": {
+              "label": {
+                "en": "Time format",
+                "es": "Formato de hora",
+                "de": "Zeitformat",
+                "zh-Hans": "时间格式",
+                "zh-Hant": "時間格式"
+              },
+              "labels": {
+                "inherit": {
+                  "en": "As in Settings",
+                  "es": "Como en Ajustes",
+                  "de": "Wie in den Einstellungen",
+                  "zh-Hans": "跟随设置",
+                  "zh-Hant": "依照設定"
+                },
+                "24h": {
+                  "en": "24 hours",
+                  "es": "24 horas",
+                  "de": "24 Stunden",
+                  "zh-Hans": "24 小时制",
+                  "zh-Hant": "24 小時制"
+                },
+                "12h": {
+                  "en": "12 hours",
+                  "es": "12 horas",
+                  "de": "12 Stunden",
+                  "zh-Hans": "12 小时制",
+                  "zh-Hant": "12 小時制"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "inherit",
+              "24h",
+              "12h"
+            ]
+          },
+          "timeZone": {
+            "title": "Time zone",
+            "description": "Empty: this computer's. A zone name (Europe/London, Asia/Tokyo) makes it the clock of another office; give the widget a title.",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "Time zone",
+                "es": "Zona horaria",
+                "de": "Zeitzone",
+                "zh-Hans": "时区",
+                "zh-Hant": "時區"
+              },
+              "help": {
+                "en": "Empty: this computer's. A zone name (Europe/London, Asia/Tokyo) makes it the clock of another office; give the widget a title.",
+                "es": "Vacía: la de este ordenador. Con el nombre de una zona (Europe/London, Asia/Tokyo) es el reloj de otra oficina; ponle un título al widget.",
+                "de": "Leer: die dieses Computers. Ein Zonenname (Europe/London, Asia/Tokyo) macht sie zur Uhr eines anderen Büros; gib dem Widget einen Titel.",
+                "zh-Hans": "留空：使用这台电脑的时区。填写时区名称（Europe/London、Asia/Tokyo）就成了另一个办公室的时钟；记得给小组件加个标题。",
+                "zh-Hant": "留空：使用這台電腦的時區。填入時區名稱（Europe/London、Asia/Tokyo）就成了另一間辦公室的時鐘；記得幫小工具加上標題。"
+              },
+              "placeholder": "America/New_York"
+            },
+            "type": "string"
+          }
+        }
+      },
+      "screenshot": "docs/binary.png",
+      "animated": false,
+      "urgent": false
+    },
+    {
+      "type": "clocks/nixie",
+      "name": {
+        "en": "Nixie tubes",
+        "es": "Tubos Nixie",
+        "de": "Nixie-Röhren",
+        "zh-Hans": "辉光管时钟",
+        "zh-Hant": "輝光管時鐘"
+      },
+      "description": {
+        "en": "The time on Nixie tubes: warm orange digits behind glass, with the unlit cathodes showing faintly and neon bulbs for the colons. Now and then a tube flickers, and on the hour every tube runs through its digits, as real Nixie clocks do. Drawn, not photographed.",
+        "es": "La hora en tubos Nixie: cifras de un naranja cálido tras el cristal, con los cátodos apagados apenas visibles y bombillas de neón como dos puntos. De vez en cuando un tubo parpadea, y a cada hora todos recorren sus cifras, como los relojes Nixie de verdad. Dibujado, no fotografiado.",
+        "de": "Die Uhrzeit auf Nixie-Röhren: warm orange Ziffern hinter Glas, die dunklen Kathoden schwach sichtbar, Neonlämpchen als Doppelpunkte. Ab und zu flackert eine Röhre, und zur vollen Stunde laufen alle Röhren ihre Ziffern durch, wie bei echten Nixie-Uhren. Gezeichnet, nicht fotografiert.",
+        "zh-Hans": "辉光管上的时间：玻璃后温暖的橙色数字，未点亮的阴极隐约可见，冒号是两个氖灯泡。偶尔会有一个管闪烁，整点时所有管轮转一遍数字，就像真正的辉光管时钟。全部为程序绘制，并非照片。",
+        "zh-Hant": "輝光管上的時間：玻璃後溫暖的橙色數字，未點亮的陰極隱約可見，冒號是兩個氖燈泡。偶爾會有一個管閃爍，整點時所有管輪轉一遍數字，就像真正的輝光管時鐘。全部為程式繪製，並非照片。"
+      },
+      "icon": "flame",
+      "category": "time",
+      "tags": [
+        "clock",
+        "time",
+        "nixie",
+        "retro"
+      ],
+      "size": {
+        "min": {
+          "w": 100,
+          "h": 40
+        },
+        "preferred": {
+          "w": 480,
+          "h": 200
+        }
+      },
+      "chrome": "bare",
+      "sources": [],
+      "options": {
+        "default": {
+          "showSeconds": false,
+          "flicker": true,
+          "cycle": true,
+          "glow": "neon",
+          "timeFormat": "inherit",
+          "timeZone": ""
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "showSeconds": {
+            "title": "Seconds",
+            "description": "Two more tubes; repaints every second.",
+            "default": false,
+            "x-ui": {
+              "label": {
+                "en": "Seconds",
+                "es": "Segundos",
+                "de": "Sekunden",
+                "zh-Hans": "秒",
+                "zh-Hant": "秒"
+              },
+              "help": {
+                "en": "Two more tubes; repaints every second.",
+                "es": "Dos tubos más; repinta cada segundo.",
+                "de": "Zwei Röhren mehr; zeichnet jede Sekunde neu.",
+                "zh-Hans": "多两个管；每秒重绘一次。",
+                "zh-Hant": "多兩個管；每秒重繪一次。"
+              }
+            },
+            "type": "boolean"
+          },
+          "flicker": {
+            "title": "Flicker now and then",
+            "description": "A tube flickers for a moment every minute or so, like an old one.",
+            "default": true,
+            "x-ui": {
+              "label": {
+                "en": "Flicker now and then",
+                "es": "Parpadeo de vez en cuando",
+                "de": "Ab und zu flackern",
+                "zh-Hans": "偶尔闪烁",
+                "zh-Hant": "偶爾閃爍"
+              },
+              "help": {
+                "en": "A tube flickers for a moment every minute or so, like an old one.",
+                "es": "Un tubo parpadea un instante cada minuto o así, como uno viejo.",
+                "de": "Etwa jede Minute flackert eine Röhre kurz, wie eine alte.",
+                "zh-Hans": "大约每分钟有一个管闪一下，像老管子一样。",
+                "zh-Hant": "大約每分鐘有一個管閃一下，像老管子一樣。"
+              }
+            },
+            "type": "boolean"
+          },
+          "cycle": {
+            "title": "Run the digits on the hour",
+            "description": "As real Nixie clocks do, to keep every cathode alive.",
+            "default": true,
+            "x-ui": {
+              "label": {
+                "en": "Run the digits on the hour",
+                "es": "Recorrer las cifras a cada hora",
+                "de": "Zur vollen Stunde alle Ziffern durchlaufen",
+                "zh-Hans": "整点时轮转所有数字",
+                "zh-Hant": "整點時輪轉所有數字"
+              },
+              "help": {
+                "en": "As real Nixie clocks do, to keep every cathode alive.",
+                "es": "Como hacen los relojes Nixie de verdad, para que no se gaste ningún cátodo.",
+                "de": "Wie echte Nixie-Uhren, damit keine Kathode verschleißt.",
+                "zh-Hans": "真正的辉光管时钟也这样做，让每个阴极都保持活性。",
+                "zh-Hant": "真正的輝光管時鐘也這樣做，讓每個陰極都保持活性。"
+              }
+            },
+            "type": "boolean"
+          },
+          "glow": {
+            "title": "Glow",
+            "default": "neon",
+            "x-ui": {
+              "label": {
+                "en": "Glow",
+                "es": "Brillo",
+                "de": "Leuchten",
+                "zh-Hans": "辉光颜色",
+                "zh-Hant": "輝光顏色"
+              },
+              "labels": {
+                "neon": {
+                  "en": "Neon orange",
+                  "es": "Naranja neón",
+                  "de": "Neonorange",
+                  "zh-Hans": "霓虹橙",
+                  "zh-Hant": "霓虹橙"
+                },
+                "theme": {
+                  "en": "Theme accent",
+                  "es": "Acento del tema",
+                  "de": "Akzent des Themas",
+                  "zh-Hans": "主题强调色",
+                  "zh-Hant": "主題強調色"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "neon",
+              "theme"
+            ]
+          },
+          "timeFormat": {
+            "title": "Time format",
+            "default": "inherit",
+            "x-ui": {
+              "label": {
+                "en": "Time format",
+                "es": "Formato de hora",
+                "de": "Zeitformat",
+                "zh-Hans": "时间格式",
+                "zh-Hant": "時間格式"
+              },
+              "labels": {
+                "inherit": {
+                  "en": "As in Settings",
+                  "es": "Como en Ajustes",
+                  "de": "Wie in den Einstellungen",
+                  "zh-Hans": "跟随设置",
+                  "zh-Hant": "依照設定"
+                },
+                "24h": {
+                  "en": "24 hours",
+                  "es": "24 horas",
+                  "de": "24 Stunden",
+                  "zh-Hans": "24 小时制",
+                  "zh-Hant": "24 小時制"
+                },
+                "12h": {
+                  "en": "12 hours",
+                  "es": "12 horas",
+                  "de": "12 Stunden",
+                  "zh-Hans": "12 小时制",
+                  "zh-Hant": "12 小時制"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "inherit",
+              "24h",
+              "12h"
+            ]
+          },
+          "timeZone": {
+            "title": "Time zone",
+            "description": "Empty: this computer's. A zone name (Europe/London, Asia/Tokyo) makes it the clock of another office; give the widget a title.",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "Time zone",
+                "es": "Zona horaria",
+                "de": "Zeitzone",
+                "zh-Hans": "时区",
+                "zh-Hant": "時區"
+              },
+              "help": {
+                "en": "Empty: this computer's. A zone name (Europe/London, Asia/Tokyo) makes it the clock of another office; give the widget a title.",
+                "es": "Vacía: la de este ordenador. Con el nombre de una zona (Europe/London, Asia/Tokyo) es el reloj de otra oficina; ponle un título al widget.",
+                "de": "Leer: die dieses Computers. Ein Zonenname (Europe/London, Asia/Tokyo) macht sie zur Uhr eines anderen Büros; gib dem Widget einen Titel.",
+                "zh-Hans": "留空：使用这台电脑的时区。填写时区名称（Europe/London、Asia/Tokyo）就成了另一个办公室的时钟；记得给小组件加个标题。",
+                "zh-Hant": "留空：使用這台電腦的時區。填入時區名稱（Europe/London、Asia/Tokyo）就成了另一間辦公室的時鐘；記得幫小工具加上標題。"
+              },
+              "placeholder": "America/New_York"
+            },
+            "type": "string"
+          }
+        }
+      },
+      "screenshot": "docs/nixie.png",
+      "animated": true,
+      "urgent": false
+    },
+    {
+      "type": "clocks/hourglass",
+      "name": {
+        "en": "Workday hourglass",
+        "es": "Reloj de arena de la jornada",
+        "de": "Sanduhr des Arbeitstags",
+        "zh-Hans": "工作日沙漏",
+        "zh-Hant": "工作日沙漏"
+      },
+      "description": {
+        "en": "Your working day as an hourglass: the sand falls from when the day starts to when it ends, with the time left beside it. Before work it waits full, after work the sand is all down, and on a day off it lies on its side with when the next day starts. From your working week in Settings (days, hours and holidays).",
+        "es": "Tu jornada como un reloj de arena: la arena cae desde que empieza hasta que acaba, con el tiempo que queda al lado. Antes de empezar espera lleno, al acabar la arena está toda abajo y en un día libre descansa tumbado, con cuándo empieza la siguiente. Según tu semana laboral de Ajustes (días, horas y festivos).",
+        "de": "Dein Arbeitstag als Sanduhr: Der Sand fällt von Arbeitsbeginn bis Feierabend, die Restzeit daneben. Vor der Arbeit wartet sie voll, danach ist aller Sand unten, und an einem freien Tag liegt sie auf der Seite, mit dem nächsten Arbeitsbeginn. Nach deiner Arbeitswoche aus den Einstellungen (Tage, Zeiten und Feiertage).",
+        "zh-Hans": "把工作日变成沙漏：沙子从上班开始落下，到下班时漏完，旁边显示剩余时间。上班前沙漏是满的，下班后沙子全部落下，休息日沙漏横躺休息，并显示下次上班时间。按照设置中的工作周（工作日、时间和节假日）。",
+        "zh-Hant": "把工作日變成沙漏：沙子從上班開始落下，到下班時漏完，旁邊顯示剩餘時間。上班前沙漏是滿的，下班後沙子全部落下，休息日沙漏橫躺休息，並顯示下次上班時間。依照設定中的工作週（工作日、時間和假日）。"
+      },
+      "icon": "hourglass",
+      "category": "productivity",
+      "tags": [
+        "clock",
+        "time",
+        "work",
+        "hourglass",
+        "workday"
+      ],
+      "size": {
+        "min": {
+          "w": 100,
+          "h": 40
+        },
+        "preferred": {
+          "w": 320,
+          "h": 200
+        }
+      },
+      "chrome": "card",
+      "sources": [],
+      "options": {
+        "default": {
+          "falling": true,
+          "showText": true
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "falling": {
+            "title": "Falling grains",
+            "description": "The stream of sand moves while the day runs (a repaint a second); off, it repaints once a minute.",
+            "default": true,
+            "x-ui": {
+              "label": {
+                "en": "Falling grains",
+                "es": "Granos cayendo",
+                "de": "Fallende Körner",
+                "zh-Hans": "沙粒下落",
+                "zh-Hant": "沙粒下落"
+              },
+              "help": {
+                "en": "The stream of sand moves while the day runs (a repaint a second); off, it repaints once a minute.",
+                "es": "El chorro de arena se mueve mientras corre la jornada (un repintado por segundo); sin ello, repinta una vez por minuto.",
+                "de": "Der Sandstrahl bewegt sich, solange der Tag läuft (einmal pro Sekunde neu gezeichnet); aus: einmal pro Minute.",
+                "zh-Hans": "工作时沙流会动（每秒重绘一次）；关闭后每分钟重绘一次。",
+                "zh-Hant": "工作時沙流會動（每秒重繪一次）；關閉後每分鐘重繪一次。"
+              }
+            },
+            "type": "boolean"
+          },
+          "showText": {
+            "title": "Time left in words",
+            "default": true,
+            "x-ui": {
+              "label": {
+                "en": "Time left in words",
+                "es": "El tiempo que queda, en texto",
+                "de": "Restzeit als Text",
+                "zh-Hans": "用文字显示剩余时间",
+                "zh-Hant": "用文字顯示剩餘時間"
+              }
+            },
+            "type": "boolean"
+          }
+        }
+      },
+      "screenshot": "docs/hourglass.png",
+      "animated": false,
+      "urgent": false
+    },
+    {
+      "type": "clocks/life",
+      "name": {
+        "en": "Game of Life clock",
+        "es": "Reloj del Juego de la Vida",
+        "de": "Uhr im Spiel des Lebens",
+        "zh-Hans": "生命游戏时钟",
+        "zh-Hant": "生命遊戲時鐘"
+      },
+      "description": {
+        "en": "Conway's Game of Life drawing the time: at the start of each minute the digits form out of the living cells, hold while the colony goes on around them, and burst into new life before the next minute. Deterministic and light: one small step per frame.",
+        "es": "El Juego de la Vida de Conway dibujando la hora: al empezar cada minuto las cifras se forman con las células vivas, se quedan mientras la colonia sigue a su alrededor y estallan en vida nueva antes del minuto siguiente. Determinista y ligero: un paso pequeño por fotograma.",
+        "de": "Conways Spiel des Lebens zeichnet die Uhrzeit: Zu Beginn jeder Minute bilden sich die Ziffern aus den lebenden Zellen, bleiben stehen, während die Kolonie um sie herum weiterlebt, und zerfallen vor der nächsten Minute in neues Leben. Deterministisch und leicht: ein kleiner Schritt pro Bild.",
+        "zh-Hans": "康威生命游戏画出时间：每分钟开始时，数字从活细胞中浮现，在周围细胞继续演化时保持不动，下一分钟前又迸发成新的生命。确定性且轻量：每帧只走一小步。",
+        "zh-Hant": "康威生命遊戲畫出時間：每分鐘開始時，數字從活細胞中浮現，在周圍細胞繼續演化時保持不動，下一分鐘前又迸發成新的生命。確定性且輕量：每幀只走一小步。"
+      },
+      "icon": "grid-3x3",
+      "category": "time",
+      "tags": [
+        "clock",
+        "time",
+        "game of life",
+        "conway",
+        "generative"
+      ],
+      "size": {
+        "min": {
+          "w": 100,
+          "h": 30
+        },
+        "preferred": {
+          "w": 480,
+          "h": 240
+        }
+      },
+      "chrome": "bare",
+      "sources": [],
+      "options": {
+        "default": {
+          "speed": "normal",
+          "animate": true,
+          "timeFormat": "inherit",
+          "timeZone": ""
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "speed": {
+            "title": "Pace",
+            "description": "Each generation is a frame sent to the panel.",
+            "default": "normal",
+            "x-ui": {
+              "label": {
+                "en": "Pace",
+                "es": "Ritmo",
+                "de": "Tempo",
+                "zh-Hans": "速度",
+                "zh-Hant": "速度"
+              },
+              "help": {
+                "en": "Each generation is a frame sent to the panel.",
+                "es": "Cada generación es un fotograma enviado al panel.",
+                "de": "Jede Generation ist ein Bild, das ans Panel geht.",
+                "zh-Hans": "每一代都是发送到面板的一帧。",
+                "zh-Hant": "每一代都是傳送到面板的一幀。"
+              },
+              "labels": {
+                "calm": {
+                  "en": "Calm: a generation a second",
+                  "es": "Tranquilo: una generación por segundo",
+                  "de": "Ruhig: eine Generation pro Sekunde",
+                  "zh-Hans": "缓慢：每秒一代",
+                  "zh-Hant": "緩慢：每秒一代"
+                },
+                "normal": {
+                  "en": "Normal: two a second",
+                  "es": "Normal: dos por segundo",
+                  "de": "Normal: zwei pro Sekunde",
+                  "zh-Hans": "正常：每秒两代",
+                  "zh-Hant": "正常：每秒兩代"
+                },
+                "lively": {
+                  "en": "Lively: four a second",
+                  "es": "Animado: cuatro por segundo",
+                  "de": "Lebhaft: vier pro Sekunde",
+                  "zh-Hans": "活跃：每秒四代",
+                  "zh-Hant": "活躍：每秒四代"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "normal",
+              "calm",
+              "lively"
+            ]
+          },
+          "animate": {
+            "title": "Animate",
+            "description": "Off: a still picture of the time among the cells, repainted once a minute.",
+            "default": true,
+            "x-ui": {
+              "label": {
+                "en": "Animate",
+                "es": "Animar",
+                "de": "Animieren",
+                "zh-Hans": "动画",
+                "zh-Hant": "動畫"
+              },
+              "help": {
+                "en": "Off: a still picture of the time among the cells, repainted once a minute.",
+                "es": "Desactivado: una imagen quieta de la hora entre las células, repintada una vez por minuto.",
+                "de": "Aus: ein stilles Bild der Uhrzeit zwischen den Zellen, einmal pro Minute neu gezeichnet.",
+                "zh-Hans": "关闭：显示静止的时间画面，每分钟重绘一次。",
+                "zh-Hant": "關閉：顯示靜止的時間畫面，每分鐘重繪一次。"
+              }
+            },
+            "type": "boolean"
+          },
+          "timeFormat": {
+            "title": "Time format",
+            "default": "inherit",
+            "x-ui": {
+              "label": {
+                "en": "Time format",
+                "es": "Formato de hora",
+                "de": "Zeitformat",
+                "zh-Hans": "时间格式",
+                "zh-Hant": "時間格式"
+              },
+              "labels": {
+                "inherit": {
+                  "en": "As in Settings",
+                  "es": "Como en Ajustes",
+                  "de": "Wie in den Einstellungen",
+                  "zh-Hans": "跟随设置",
+                  "zh-Hant": "依照設定"
+                },
+                "24h": {
+                  "en": "24 hours",
+                  "es": "24 horas",
+                  "de": "24 Stunden",
+                  "zh-Hans": "24 小时制",
+                  "zh-Hant": "24 小時制"
+                },
+                "12h": {
+                  "en": "12 hours",
+                  "es": "12 horas",
+                  "de": "12 Stunden",
+                  "zh-Hans": "12 小时制",
+                  "zh-Hant": "12 小時制"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "inherit",
+              "24h",
+              "12h"
+            ]
+          },
+          "timeZone": {
+            "title": "Time zone",
+            "description": "Empty: this computer's. A zone name (Europe/London, Asia/Tokyo) makes it the clock of another office; give the widget a title.",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "Time zone",
+                "es": "Zona horaria",
+                "de": "Zeitzone",
+                "zh-Hans": "时区",
+                "zh-Hant": "時區"
+              },
+              "help": {
+                "en": "Empty: this computer's. A zone name (Europe/London, Asia/Tokyo) makes it the clock of another office; give the widget a title.",
+                "es": "Vacía: la de este ordenador. Con el nombre de una zona (Europe/London, Asia/Tokyo) es el reloj de otra oficina; ponle un título al widget.",
+                "de": "Leer: die dieses Computers. Ein Zonenname (Europe/London, Asia/Tokyo) macht sie zur Uhr eines anderen Büros; gib dem Widget einen Titel.",
+                "zh-Hans": "留空：使用这台电脑的时区。填写时区名称（Europe/London、Asia/Tokyo）就成了另一个办公室的时钟；记得给小组件加个标题。",
+                "zh-Hant": "留空：使用這台電腦的時區。填入時區名稱（Europe/London、Asia/Tokyo）就成了另一間辦公室的時鐘；記得幫小工具加上標題。"
+              },
+              "placeholder": "America/New_York"
+            },
+            "type": "string"
+          }
+        }
+      },
+      "screenshot": "docs/life.png",
+      "animated": false,
+      "urgent": false
+    }
+  ],
+  "sources": [],
+  "interludes": [
+    {
+      "type": "clocks/life",
+      "name": {
+        "en": "Life draws the time",
+        "es": "La Vida dibuja la hora",
+        "de": "Das Leben zeichnet die Uhrzeit",
+        "zh-Hans": "生命画出时间",
+        "zh-Hant": "生命畫出時間"
+      },
+      "description": {
+        "en": "A soup of Game of Life cells across the whole panel that settles into the time, holds it, and lets it go in a burst of new life.",
+        "es": "Una sopa de células del Juego de la Vida en todo el panel que se ordena en la hora, la sostiene y la suelta en un estallido de vida nueva.",
+        "de": "Eine Ursuppe aus Zellen des Spiels des Lebens über das ganze Panel, die sich zur Uhrzeit ordnet, sie hält und in einem Ausbruch neuen Lebens loslässt.",
+        "zh-Hans": "整块面板上的一锅生命游戏细胞汤，逐渐排列成当前时间，停留片刻，再在新生命的迸发中散开。",
+        "zh-Hant": "整塊面板上的一鍋生命遊戲細胞湯，逐漸排列成目前時間，停留片刻，再在新生命的迸發中散開。"
+      },
+      "icon": "grid-3x3",
+      "fps": 8
+    }
+  ],
+  "templates": [
+    {
+      "id": "clocks",
+      "name": {
+        "en": "Clocks",
+        "es": "Relojes",
+        "de": "Uhren",
+        "zh-Hans": "时钟",
+        "zh-Hant": "時鐘"
+      },
+      "icon": "clock",
+      "widgets": [
+        "clocks/words",
+        "clocks/nixie",
+        "clocks/hourglass",
+        "clocks/binary"
+      ],
+      "layouts": [
+        "wide",
+        "square",
+        "tall"
+      ]
+    }
+  ],
+  "support": {
+    "issues": "https://github.com/kiosko-lcd/kiosko-plugin-clocks/issues",
+    "docs": "https://github.com/kiosko-lcd/kiosko-plugin-clocks#readme"
+  },
+  "resources": {
+    "memoryMb": 10,
+    "cpu": "low"
+  }
+}
