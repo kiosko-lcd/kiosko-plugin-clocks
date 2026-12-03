@@ -1,6 +1,6 @@
 {
   "name": "kiosko-plugin-clocks",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Clocks for small or square panels and for the moments with nothing else to look at: the time in words in every language, a binary clock, warm Nixie tubes, an hourglass that empties with your working day and the Game of Life drawing the time. Nothing external: only drawing.",
   "type": "module",
   "license": "MIT",

@@ -9,7 +9,7 @@
     "zh-Hans": "优雅时钟",
     "zh-Hant": "優雅時鐘"
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": {
     "en": "Clocks for small or square panels and for the moments with nothing else to look at: the time in words in every language («Son las tres y cuarto», 三點十五分), a binary clock, warm Nixie tubes, an hourglass that empties with your working day and the Game of Life drawing the time. Nothing external: only drawing.",
     "es": "Relojes para paneles pequeños o cuadrados y para los ratos sin nada que mirar: la hora en palabras en cada idioma («Son las tres y cuarto», 三點十五分), un reloj binario, tubos Nixie cálidos, un reloj de arena que se vacía con tu jornada y el Juego de la Vida dibujando la hora. Nada externo: solo dibujo.",
@@ -1188,7 +1188,7 @@
     "docs": "https://github.com/kiosko-lcd/kiosko-plugin-clocks#readme"
   },
   "resources": {
-    "memoryMb": 10,
+    "memoryMb": 55,
     "cpu": "low"
   }
 }
