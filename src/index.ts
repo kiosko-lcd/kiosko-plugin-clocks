@@ -18,7 +18,7 @@ export { life, lifeInterlude } from './widget-life.ts';
 export { nixie } from './widget-nixie.ts';
 export { words } from './widget-words.ts';
 
-export const VERSION = '0.1.0';
+export const VERSION = '0.1.1';
 
 export default definePlugin({
   id: 'clocks',
@@ -40,7 +40,7 @@ export default definePlugin({
   platforms: ['linux', 'darwin', 'win32'],
   languages: LANGUAGES,
   permissions: {},
-  resources: { memoryMb: 10, cpu: 'low' },
+  resources: { memoryMb: 55, cpu: 'low' },
   widgets: [words, binary, nixie, hourglass, life],
   interludes: [lifeInterlude],
   templates: [
