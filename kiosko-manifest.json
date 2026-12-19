@@ -9,13 +9,13 @@
     "zh-Hans": "优雅时钟",
     "zh-Hant": "優雅時鐘"
   },
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": {
-    "en": "Clocks for small or square panels and for the moments with nothing else to look at: the time in words in every language («Son las tres y cuarto», 三點十五分), a binary clock, warm Nixie tubes, an hourglass that empties with your working day and the Game of Life drawing the time. Nothing external: only drawing.",
-    "es": "Relojes para paneles pequeños o cuadrados y para los ratos sin nada que mirar: la hora en palabras en cada idioma («Son las tres y cuarto», 三點十五分), un reloj binario, tubos Nixie cálidos, un reloj de arena que se vacía con tu jornada y el Juego de la Vida dibujando la hora. Nada externo: solo dibujo.",
-    "de": "Uhren für kleine oder quadratische Panels und für die Momente, in denen es sonst nichts zu sehen gibt: die Uhrzeit in Worten in jeder Sprache („Es ist Viertel nach drei“, 三點十五分), eine Binäruhr, warme Nixie-Röhren, eine Sanduhr, die sich mit deinem Arbeitstag leert, und das Spiel des Lebens, das die Uhrzeit zeichnet. Nichts von außen: nur Zeichnen.",
-    "zh-Hans": "为小屏或方屏、也为无事可看的时刻准备的时钟：各种语言的文字时钟（三点十五分、«Son las tres y cuarto»）、二进制时钟、温暖的辉光管、随工作日流逝的沙漏，以及用生命游戏画出的时间。不依赖任何外部服务：只有绘图。",
-    "zh-Hant": "為小螢幕或方形螢幕、也為無事可看的時刻準備的時鐘：各種語言的文字時鐘（三點十五分、«Son las tres y cuarto»）、二進位時鐘、溫暖的輝光管、隨工作日流逝的沙漏，以及用生命遊戲畫出的時間。不依賴任何外部服務：只有繪圖。"
+    "en": "Clocks for small or square panels and for the moments with nothing else to look at: the time in words in every language («Son las tres y cuarto», 三點十五分), a binary clock, warm Nixie tubes, an hourglass that empties with your working day and the Game of Life drawing the time; between pages, a snake that plays by itself. Nothing external: only drawing.",
+    "es": "Relojes para paneles pequeños o cuadrados y para los ratos sin nada que mirar: la hora en palabras en cada idioma («Son las tres y cuarto», 三點十五分), un reloj binario, tubos Nixie cálidos, un reloj de arena que se vacía con tu jornada y el Juego de la Vida dibujando la hora; entre páginas, una serpiente que juega sola. Nada externo: solo dibujo.",
+    "de": "Uhren für kleine oder quadratische Panels und für die Momente, in denen es sonst nichts zu sehen gibt: die Uhrzeit in Worten in jeder Sprache („Es ist Viertel nach drei“, 三點十五分), eine Binäruhr, warme Nixie-Röhren, eine Sanduhr, die sich mit deinem Arbeitstag leert, und das Spiel des Lebens, das die Uhrzeit zeichnet; zwischen den Seiten eine Schlange, die von allein spielt. Nichts von außen: nur Zeichnen.",
+    "zh-Hans": "为小屏或方屏、也为无事可看的时刻准备的时钟：各种语言的文字时钟（三点十五分、«Son las tres y cuarto»）、二进制时钟、温暖的辉光管、随工作日流逝的沙漏，以及用生命游戏画出的时间；页面之间，还有一条自己玩的贪吃蛇。不依赖任何外部服务：只有绘图。",
+    "zh-Hant": "為小螢幕或方形螢幕、也為無事可看的時刻準備的時鐘：各種語言的文字時鐘（三點十五分、«Son las tres y cuarto»）、二進位時鐘、溫暖的輝光管、隨工作日流逝的沙漏，以及用生命遊戲畫出的時間；頁面之間，還有一條自己玩的貪食蛇。不依賴任何外部服務：只有繪圖。"
   },
   "author": "Loksly",
   "license": "MIT",
@@ -1157,6 +1157,25 @@
       },
       "icon": "grid-3x3",
       "fps": 8
+    },
+    {
+      "type": "clocks/snake",
+      "name": {
+        "en": "Snake on its own",
+        "es": "Serpiente por su cuenta",
+        "de": "Schlange von allein",
+        "zh-Hans": "自己玩的贪吃蛇",
+        "zh-Hant": "自己玩的貪食蛇"
+      },
+      "description": {
+        "en": "A snake plays by itself over the whole panel, turning by a heuristic that keeps it alive and goes for the food. The game goes on from one interlude to the next, so it grows through the day; filling the whole panel is possible, if unlikely. It also rests the pixels your tiles keep still.",
+        "es": "Una serpiente juega sola por todo el panel, girando según una heurística que la mantiene viva y va a por la comida. La partida sigue de un interludio al siguiente, así que crece a lo largo del día; llenar todo el panel es posible, aunque improbable. De paso, descansa los píxeles que tus teselas dejan quietos.",
+        "de": "Eine Schlange spielt von allein über das ganze Panel und biegt nach einer Heuristik ab, die sie am Leben hält und zum Futter führt. Das Spiel geht von einem Zwischenspiel zum nächsten weiter, sie wächst also über den Tag; das ganze Panel zu füllen ist möglich, aber unwahrscheinlich. Nebenbei schont sie die Pixel, die deine Kacheln stillhalten.",
+        "zh-Hans": "一条蛇在整块面板上自己玩，按照一种既能保命又会去找食物的规则转弯。每次过场动画都会接着上一局继续，所以它会在一天里越长越长；占满整个面板有可能，但不太会发生。顺便也让被图块固定住的像素歇一歇。",
+        "zh-Hant": "一條蛇在整塊面板上自己玩，依照一種既能保命又會去找食物的規則轉彎。每次過場動畫都會接著上一局繼續，所以牠會在一天裡越長越長；占滿整個面板有可能，但不太會發生。順便也讓被圖塊固定住的像素休息一下。"
+      },
+      "icon": "worm",
+      "fps": 15
     }
   ],
   "templates": [

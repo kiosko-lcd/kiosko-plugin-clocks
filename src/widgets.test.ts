@@ -113,7 +113,10 @@ test('hourglass: the time left while working, the next start on a day off', () =
   const hol = paint(hourglass, { size: { w: 320, h: 200 }, locale: 'en', now: new Date(2026, 11, 8, 11, 0).getTime(), workday: { ...DEFAULT_WORKDAY, holidays: ['2026-12-08'] } });
   assert.equal(hol.texts[0]!.text, 'Holiday');
   const before = paint(hourglass, { size: { w: 320, h: 200 }, locale: 'de', now: new Date(2026, 10, 26, 7, 30).getTime() });
-  assert.deepEqual(before.texts.map((t) => t.text).slice(0, 2), ['09:00', 'beginnt der Arbeitstag']);
+  // The words may wrap where the fonts say: what counts is the time, then the whole sentence.
+  const texts = before.texts.map((t) => t.text);
+  assert.equal(texts[0], '09:00');
+  assert.ok(texts.slice(1, 3).join(' ').startsWith('beginnt der Arbeitstag'), texts.join(' | '));
   assert.equal(hourglass.redraw instanceof Function && hourglass.redraw({ options: { falling: true, showText: true }, now: NOW, workday: DEFAULT_WORKDAY } as never), 'second');
   assert.equal(hourglass.redraw instanceof Function && hourglass.redraw({ options: { falling: true, showText: true }, now: new Date(2026, 10, 28, 11).getTime(), workday: DEFAULT_WORKDAY } as never), 'minute');
 });

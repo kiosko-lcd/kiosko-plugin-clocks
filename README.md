@@ -1,6 +1,6 @@
 # kiosko-plugin-clocks
 
-Clocks for small or square panels and for the moments with nothing else to look at: the time in words in every language («Son las tres y cuarto», 三點十五分), a binary clock, warm Nixie tubes, an hourglass that empties with your working day and the Game of Life drawing the time. Nothing external: only drawing.
+Clocks for small or square panels and for the moments with nothing else to look at: the time in words in every language («Son las tres y cuarto», 三點十五分), a binary clock, warm Nixie tubes, an hourglass that empties with your working day and the Game of Life drawing the time; between pages, a snake that plays by itself. Nothing external: only drawing.
 
 A plugin for [Kiosko](https://github.com/kiosko-lcd/kiosko), the widget mosaic for small USB LCD panels.
 
@@ -103,6 +103,19 @@ A soup of Game of Life cells across the whole panel that settles into the time, 
 |---|---|---|---|
 | `seconds` | number | `15` | Length (s) |
 | `timeFormat` | `inherit` \| `24h` \| `12h` | `"inherit"` | Time format |
+
+### Snake on its own — `clocks/snake`
+
+A snake plays by itself over the whole panel. It turns by a heuristic: of the moves that don't crash, those after which it can still reach its own tail (so it never boxes itself in); of those, the one nearest to the food, with a little chance thrown in. After a whole board's worth of steps without eating, it stops playing safe and goes for the food, and may lose. The game carries on from one interlude to the next (in memory, per board size), so on a screen with an interlude every few minutes it grows through the day; on a full panel it usually fills half to three quarters of it before it crashes, and filling it all, which is winning, is possible but rare. Its length and the best on that board show small in a corner.
+
+It also rests a panel's pixels: for a while every one of them shows something different from the tiles that stay still the rest of the time.
+
+| Option | Type | Default | |
+|---|---|---|---|
+| `seconds` | number | `20` | Length (s) |
+| `speed` | `normal` \| `calm` \| `fast` | `"normal"` | Pace: 15, 8 or 30 cells a second |
+| `size` | `normal` \| `small` \| `big` | `"normal"` | Cells: about 24, 40 or 14 on the short side |
+| `keep` | boolean | `true` | Carry on next time; off, a new game every interlude |
 
 ## How each clock reads the time
 
