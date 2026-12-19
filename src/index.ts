@@ -10,26 +10,28 @@ import { binary } from './widget-binary.ts';
 import { hourglass } from './widget-hourglass.ts';
 import { life, lifeInterlude } from './widget-life.ts';
 import { nixie } from './widget-nixie.ts';
+import { snakeInterlude } from './interlude-snake.ts';
 import { words } from './widget-words.ts';
 
 export { binary } from './widget-binary.ts';
 export { hourglass } from './widget-hourglass.ts';
 export { life, lifeInterlude } from './widget-life.ts';
 export { nixie } from './widget-nixie.ts';
+export { snakeInterlude } from './interlude-snake.ts';
 export { words } from './widget-words.ts';
 
-export const VERSION = '0.1.1';
+export const VERSION = '0.2.0';
 
 export default definePlugin({
   id: 'clocks',
   name: L('Clocks with grace', 'Relojes con gracia', 'Uhren mit Charme', '优雅时钟', '優雅時鐘'),
   version: VERSION,
   description: L(
-    'Clocks for small or square panels and for the moments with nothing else to look at: the time in words in every language («Son las tres y cuarto», 三點十五分), a binary clock, warm Nixie tubes, an hourglass that empties with your working day and the Game of Life drawing the time. Nothing external: only drawing.',
-    'Relojes para paneles pequeños o cuadrados y para los ratos sin nada que mirar: la hora en palabras en cada idioma («Son las tres y cuarto», 三點十五分), un reloj binario, tubos Nixie cálidos, un reloj de arena que se vacía con tu jornada y el Juego de la Vida dibujando la hora. Nada externo: solo dibujo.',
-    'Uhren für kleine oder quadratische Panels und für die Momente, in denen es sonst nichts zu sehen gibt: die Uhrzeit in Worten in jeder Sprache („Es ist Viertel nach drei“, 三點十五分), eine Binäruhr, warme Nixie-Röhren, eine Sanduhr, die sich mit deinem Arbeitstag leert, und das Spiel des Lebens, das die Uhrzeit zeichnet. Nichts von außen: nur Zeichnen.',
-    '为小屏或方屏、也为无事可看的时刻准备的时钟：各种语言的文字时钟（三点十五分、«Son las tres y cuarto»）、二进制时钟、温暖的辉光管、随工作日流逝的沙漏，以及用生命游戏画出的时间。不依赖任何外部服务：只有绘图。',
-    '為小螢幕或方形螢幕、也為無事可看的時刻準備的時鐘：各種語言的文字時鐘（三點十五分、«Son las tres y cuarto»）、二進位時鐘、溫暖的輝光管、隨工作日流逝的沙漏，以及用生命遊戲畫出的時間。不依賴任何外部服務：只有繪圖。',
+    'Clocks for small or square panels and for the moments with nothing else to look at: the time in words in every language («Son las tres y cuarto», 三點十五分), a binary clock, warm Nixie tubes, an hourglass that empties with your working day and the Game of Life drawing the time; between pages, a snake that plays by itself. Nothing external: only drawing.',
+    'Relojes para paneles pequeños o cuadrados y para los ratos sin nada que mirar: la hora en palabras en cada idioma («Son las tres y cuarto», 三點十五分), un reloj binario, tubos Nixie cálidos, un reloj de arena que se vacía con tu jornada y el Juego de la Vida dibujando la hora; entre páginas, una serpiente que juega sola. Nada externo: solo dibujo.',
+    'Uhren für kleine oder quadratische Panels und für die Momente, in denen es sonst nichts zu sehen gibt: die Uhrzeit in Worten in jeder Sprache („Es ist Viertel nach drei“, 三點十五分), eine Binäruhr, warme Nixie-Röhren, eine Sanduhr, die sich mit deinem Arbeitstag leert, und das Spiel des Lebens, das die Uhrzeit zeichnet; zwischen den Seiten eine Schlange, die von allein spielt. Nichts von außen: nur Zeichnen.',
+    '为小屏或方屏、也为无事可看的时刻准备的时钟：各种语言的文字时钟（三点十五分、«Son las tres y cuarto»）、二进制时钟、温暖的辉光管、随工作日流逝的沙漏，以及用生命游戏画出的时间；页面之间，还有一条自己玩的贪吃蛇。不依赖任何外部服务：只有绘图。',
+    '為小螢幕或方形螢幕、也為無事可看的時刻準備的時鐘：各種語言的文字時鐘（三點十五分、«Son las tres y cuarto»）、二進位時鐘、溫暖的輝光管、隨工作日流逝的沙漏，以及用生命遊戲畫出的時間；頁面之間，還有一條自己玩的貪食蛇。不依賴任何外部服務：只有繪圖。',
   ),
   author: 'Loksly',
   license: 'MIT',
@@ -42,7 +44,7 @@ export default definePlugin({
   permissions: {},
   resources: { memoryMb: 55, cpu: 'low' },
   widgets: [words, binary, nixie, hourglass, life],
-  interludes: [lifeInterlude],
+  interludes: [lifeInterlude, snakeInterlude],
   templates: [
     {
       id: 'clocks',
